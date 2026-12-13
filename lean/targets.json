@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4a7851951fa2daf647038a02d8796e7211ba0bc7b4db6f7310e75f7c21ce421a",
-      "source": {
-        "revision": "aceb1a9a51e46ff436f9877e9a962388eddbf01c",
-        "path": "README.md",
-        "sha256": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 3, Covering Congruences, printed p. 27, opening paragraph, after the sentence about small starting values",
-        "prior_credit": "Graham constructed an all-composite sequence using a finite covering in 1964. Ismailescu and Son gave a different all-composite sequence in 2014. Whether their odd-indexed terms admit a finite prime cover remains open in the literature checked."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a Lucas sequence $(a_n)_{n\\ge 0}$ in which every term is composite and such that for every integer $d>1$ there is an index $k\\ge 0$ with $\\gcd(d,a_k)=1$? Equivalently, every finite set of primes can be avoided by some term.",
@@ -36,7 +23,44 @@
           "title": "无有限素数覆盖的全合数卢卡斯型序列（Erdős 第 276 题）",
           "value": "这个命题检验斐波那契型递推能否同时保证每项都是合数，并对任意指定的有限素数集找到一项不被其中任何素数整除。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两个起始项都须为合数。零、一及素数项被排除。整数参数一自动与各项互素，空素数集由任一项避开。正整数参数不含零。",
+        "correspondence": {
+          "conclusion": "成立表示存在这样的序列，每个大于一的整数都能找到一项与其互素。否证表示每条满足递推和全项合数的序列都有一个有限素数集覆盖其所有项。",
+          "correspondence": "中英题面和固定 Lean 把同一序列存在量词置于三个合取项之外。公因子判据经量词否定、最大公因数与素分解，双向对应有限素数集避开表述。",
+          "definitions": "印本第 26 页给出从零开始的斐波那契加法递推。正整数合数等价于大于一且非素。非空有限素数集与它的素数乘积给出同一覆盖条件，反向取一个大于一的整数的不同素因子。",
+          "hypotheses": "一条无限的正整数序列需满足每个下标的递推和全项合数。两个起始值自由，互素由无覆盖自动推出。",
+          "reviewer": "site-review-gzXuu1Iee8_aJuIH8fZtkHB2hADcz0_DhlF6m45UfQQ",
+          "scope": "仅含索引 E276 所指的第 27 页问句和其括注。第 26 页另述的互素初值无素数项问题已有 Graham 构造，跨页句中的初值大小是相邻评论。2014 年候选及其奇数下标子列属于后续研究。",
+          "source_statement": "Erdős 与 Graham 1980 年原书第 3 节印本第 27 页首段，PDF 第 23 页，问是否存在每项为合数、且无底层覆盖同余的卢卡斯序列。紧接的括注排除任何正整数与每项都共享非平凡公因子。"
+        },
+        "dependencies": "冻结声明导入 Mathlib 并定义一个闭合 Prop。原书和题库索引确定题意，上游固定声明提供独立的文字对应。四处中英题面与假设的行内公式已分别用指定的 KaTeX 0.19.1 严格渲染核对。",
+        "domains": "Lean 以自然数作下标和项值。全项合数令项值严格大于一。正整数参数严格大于一后与自然数同域。每条序列从零下标开始并覆盖所有后项。",
+        "evidence": {
+          "audit_sha256": "90df42048cb19347f1d8fa67bbb3a61d46ddb5ff09ec33ba565782f2136cb688",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c8b0f4df92014ce4fd65ea2eeec5409fcf4317c4e42c6b4ad32b661002422cd"
+        },
+        "nonvacuity": "Graham 的初值互素且全项合数，仍可被其构造中的十八个素数覆盖。Ismailescu 与 Son 的候选只缺其奇数下标项无有限覆盖的证明，有限排除无法穷尽所有有限集合。",
+        "preparer": "site-publication-aceb1a9a51e46ff436f9877e9a962388eddbf01c",
+        "reviewer": "site-review-gzXuu1Iee8_aJuIH8fZtkHB2hADcz0_DhlF6m45UfQQ",
+        "source_sha256": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77",
+        "target_digest": "4a7851951fa2daf647038a02d8796e7211ba0bc7b4db6f7310e75f7c21ce421a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 3, Covering Congruences, printed p. 27, opening paragraph, after the sentence about small starting values",
+        "path": "README.md",
+        "prior_credit": "Graham constructed an all-composite sequence using a finite covering in 1964. Ismailescu and Son gave a different all-composite sequence in 2014. Whether their odd-indexed terms admit a finite prime cover remains open in the literature checked.",
+        "revision": "aceb1a9a51e46ff436f9877e9a962388eddbf01c",
+        "sha256": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77"
+      },
+      "state": "ready",
+      "target_digest": "4a7851951fa2daf647038a02d8796e7211ba0bc7b4db6f7310e75f7c21ce421a"
     }
   }
 }
