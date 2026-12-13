@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a Lucas sequence $(a_n)_{n\\ge 0}$",
+      "id": "existence",
+      "lean_fragment": "∃ a : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The terms $a_n$ are positive integers.",
+      "id": "positive-terms",
+      "lean_fragment": "(∀ k : ℕ, 1 < a k ∧ ¬ Nat.Prime (a k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a Lucas sequence is any sequence with $a_{n+2}=a_{n+1}+a_n$ for every $n\\ge 0$.",
+      "id": "recurrence",
+      "lean_fragment": "(∀ n : ℕ, a (n + 2) = a (n + 1) + a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A composite term is a product of two integers greater than one.",
+      "id": "compositeness",
+      "lean_fragment": "1 < a k ∧ ¬ Nat.Prime (a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $d>1$ there is an index $k\\ge 0$ with $\\gcd(d,a_k)=1$",
+      "id": "per-integer-coprimality",
+      "lean_fragment": "(∀ d : ℕ, 1 < d → ∃ k : ℕ, Nat.gcd d (a k) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，给定任意有限素数集，总能找到一项，使它不被集合中的任何素数整除。",
+      "id": "finite-prime-cover",
+      "lean_fragment": "(∀ d : ℕ, 1 < d → ∃ k : ℕ, Nat.gcd d (a k) = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aceb1a9a51e46ff436f9877e9a962388eddbf01c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for one infinite sequence in which every term is composite and every integer greater than one is coprime to some term. A disproof would show that every all-composite sequence with the recurrence has a finite prime cover.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Graham’s 1964 construction and Maxim Vsemirnov’s 2004 construction have finite prime covers. Dan Ismailescu and Jaesung Son proved in 2014 that their candidate has all composite terms. Whether its odd-indexed terms have a finite prime cover remains unresolved in the cited work.",
+      "motivation": "Graham showed that finitely many primes can account for every composite term of a Fibonacci recurrence. This question asks whether every term can be composite when every finite set of primes misses at least one term.",
+      "statement": "Does there exist a Lucas sequence $(a_n)_{n\\ge 0}$ in which every term is composite and such that for every integer $d>1$ there is an index $k\\ge 0$ with $\\gcd(d,a_k)=1$? Equivalently, every finite set of primes can be avoided by some term.",
+      "title": "Composite Lucas Sequences Without a Finite Prime Cover (Erdős Problem 276)"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求存在一条无限序列，每项都是合数，且对每个大于一的整数都有一项与它互素。否证需要表明每条符合递推且全为合数的序列都有有限素数覆盖。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在一九八零年的专著中提出本题。Graham 在一九六四年、Maxim Vsemirnov 在二零零四年分别构造了有有限素数覆盖的序列。Dan Ismailescu 与 Jaesung Son 在二零一四年证明他们的候选序列每项都是合数。所引文献仍未确定其奇数下标项能否被有限个素数覆盖。",
+      "motivation": "Graham 用有限个素数解释了一个斐波那契型递推序列为何每项都是合数。本题问，能否让每项都是合数，同时让任意有限素数集都漏掉至少一项。",
+      "statement": "是否存在一个卢卡斯型序列 $(a_n)_{n\\ge 0}$，使得每一项都是合数，并且对每个整数 $d>1$，都有一个下标 $k\\ge 0$ 满足 $\\gcd(d,a_k)=1$？等价地，给定任意有限素数集，总能找到一项，使它不被集合中的任何素数整除。",
+      "title": "无有限素数覆盖的全合数卢卡斯型序列（Erdős 第 276 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093725-7A41-CompositeLucasSequenceWithoutFinitePrimeCover",
+  "review_scope": {
+    "boundary_cases": "两个起始项都须为合数。零、一及素数项被排除。整数参数一自动与各项互素，空素数集由任一项避开。正整数参数不含零。",
+    "correspondence": {
+      "conclusion": "成立表示存在这样的序列，每个大于一的整数都能找到一项与其互素。否证表示每条满足递推和全项合数的序列都有一个有限素数集覆盖其所有项。",
+      "correspondence": "中英题面和固定 Lean 把同一序列存在量词置于三个合取项之外。公因子判据经量词否定、最大公因数与素分解，双向对应有限素数集避开表述。",
+      "definitions": "印本第 26 页给出从零开始的斐波那契加法递推。正整数合数等价于大于一且非素。非空有限素数集与它的素数乘积给出同一覆盖条件，反向取一个大于一的整数的不同素因子。",
+      "hypotheses": "一条无限的正整数序列需满足每个下标的递推和全项合数。两个起始值自由，互素由无覆盖自动推出。",
+      "reviewer": "site-review-gzXuu1Iee8_aJuIH8fZtkHB2hADcz0_DhlF6m45UfQQ",
+      "scope": "仅含索引 E276 所指的第 27 页问句和其括注。第 26 页另述的互素初值无素数项问题已有 Graham 构造，跨页句中的初值大小是相邻评论。2014 年候选及其奇数下标子列属于后续研究。",
+      "source_statement": "Erdős 与 Graham 1980 年原书第 3 节印本第 27 页首段，PDF 第 23 页，问是否存在每项为合数、且无底层覆盖同余的卢卡斯序列。紧接的括注排除任何正整数与每项都共享非平凡公因子。"
+    },
+    "dependencies": "冻结声明导入 Mathlib 并定义一个闭合 Prop。原书和题库索引确定题意，上游固定声明提供独立的文字对应。四处中英题面与假设的行内公式已分别用指定的 KaTeX 0.19.1 严格渲染核对。",
+    "domains": "Lean 以自然数作下标和项值。全项合数令项值严格大于一。正整数参数严格大于一后与自然数同域。每条序列从零下标开始并覆盖所有后项。",
+    "nonvacuity": "Graham 的初值互素且全项合数，仍可被其构造中的十八个素数覆盖。Ismailescu 与 Son 的候选只缺其奇数下标项无有限覆盖的证明，有限排除无法穷尽所有有限集合。",
+    "preparer": "site-publication-aceb1a9a51e46ff436f9877e9a962388eddbf01c",
+    "reviewer": "site-review-gzXuu1Iee8_aJuIH8fZtkHB2hADcz0_DhlF6m45UfQQ",
+    "source_sha256": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77",
+    "target_digest": "4a7851951fa2daf647038a02d8796e7211ba0bc7b4db6f7310e75f7c21ce421a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 3, Covering Congruences, printed p. 27, opening paragraph, after the sentence about small starting values",
+    "path": "README.md",
+    "prior_credit": "Graham constructed an all-composite sequence using a finite covering in 1964. Ismailescu and Son gave a different all-composite sequence in 2014. Whether their odd-indexed terms admit a finite prime cover remains open in the literature checked.",
+    "revision": "aceb1a9a51e46ff436f9877e9a962388eddbf01c",
+    "sha256": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77"
+  },
+  "source_digest": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77",
+  "sources": {
+    "README.md": {
+      "sha256": "76431e5a8d4c11f6d1e58058b566fafad0ea47d05a25dca4d2394b77a873fe77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ a : ℕ → ℕ,\n  (∀ n : ℕ, a (n + 2) = a (n + 1) + a n) ∧\n  (∀ k : ℕ, 1 < a k ∧ ¬ Nat.Prime (a k)) ∧\n  (∀ d : ℕ, 1 < d → ∃ k : ℕ, Nat.gcd d (a k) = 1)\n)\n",
+    "state": "preparing",
+    "target_digest": "4a7851951fa2daf647038a02d8796e7211ba0bc7b4db6f7310e75f7c21ce421a"
+  },
+  "target_id": "proposition"
+}
